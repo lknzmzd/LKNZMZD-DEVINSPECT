@@ -1,0 +1,13 @@
+node_modules/
+dist/
+release/
+demo.html
+playwright-report/
+test-results/
+*.log
+.DS_Store
+.wrangler/
+.dev.vars*
+.env*
+!.env.example
+.wrangler-verify/

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevInspect guides · Installation, reports and Cloudflare</title><meta name="description" content="Install DevInspect in Chrome, open a report locally and deploy the public site from GitHub with Cloudflare.">
+<link rel="icon" type="image/png" href="./mark.png"><link rel="stylesheet" href="./web.css"><script defer src="./web.js"></script></head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="./index.html"><img src="./mark.png" width="38" height="38" alt=""><span>DevInspect<small>LKNZMZD</small></span></a>
+<nav id="navigation" aria-label="Primary"><a href="./index.html#inspector">Open report</a><a href="./demo/index.html">Demo</a><a href="https://github.com/lknzmzd/LKNZMZD-DEVINSPECT">GitHub</a></nav>
+<a class="btn small solid" href="./DevInspect-Chrome.zip" data-download download="LKNZMZD-DevInspect-1.1.0-Chrome.zip">Get DevInspect <i data-icon="download"></i></a>
+<button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><i data-icon="menu"></i></button>
+</div></header>
+<main class="wrap docs">
+<aside><a href="#install">Install on Chrome</a><a href="#scan">Run a scan</a><a href="#reports">Open a report</a><a href="#privacy">Privacy</a><a href="#cloudflare">Deploy on Cloudflare</a><a href="#help">Troubleshooting</a></aside>
+<article>
+<div class="eyebrow">DevInspect &nbsp; / &nbsp; v1.1.0</div>
+<h1>Guide to DevInspect</h1>
+<p>Inspect a page in desktop Chrome, then review the results in your browser. The <a href="./demo/index.html">live demo</a> uses an embedded sample and simulates link responses.</p>
+<h2 id="install">Install on Chrome</h2>
+<ol><li>Download the extension ZIP and extract it to a permanent folder.</li><li>Type <code>chrome://extensions</code> in Chrome 120 or later and enable <strong>Developer mode</strong>.</li><li>Choose <strong>Load unpacked</strong> and select the folder containing <code>manifest.json</code>. Pin DevInspect from the extensions menu.</li></ol>
+<p>To upgrade an unpacked copy, replace its files in the same folder and click Reload in the extensions manager. Close old report tabs after exporting any needed data.</p>
+<a class="btn solid" href="./DevInspect-Chrome.zip" data-download download="LKNZMZD-DevInspect-1.1.0-Chrome.zip">Download for Chrome <i data-icon="download"></i></a>
+<h2 id="scan">Run a scan</h2>
+<p>Open a regular website and select DevInspect in the Chrome toolbar. Keep that tab open. In the new report tab, open a finding and choose <strong>Show on page</strong> to highlight an affected element.</p>
+<p>The score gives each evaluated rule one vote. Skipped rules do not count. Test keyboard interaction, assistive technology and complex backgrounds manually. Detected technology names are inferences from visible markers.</p>
+<p>To compare widths, resize the original window or use its device toolbar, then click <strong>Rescan</strong>. The report keeps six distinct viewport measurements. Media query presets check conditions in an empty viewport.</p>
+<p><strong>Links</strong> flags missing anchor targets locally. The optional network check tests up to 30 eligible same-origin URLs per batch. Only HTTP 404 and 410 count as broken. Redirects, external destinations, access restrictions and timeouts are reported separately.</p>
+<h2 id="reports">Open a report</h2>
+<p>Use <strong>Export report</strong> in the extension. The <strong>Webpage</strong> button opens the website without passing any audit data. Choose <a href="./index.html#inspector">Open report</a> to review a JSON file in the site's seven sections. Version 1.0 and 1.1 files up to 8 MB are supported.</p>
+<table><thead><tr><th>Format</th><th>Best use</th></tr></thead><tbody><tr><td>JSON</td><td>Structured evidence and local review</td></tr><tr><td>CSV</td><td>Tracking fixes in a spreadsheet</td></tr><tr><td>Print / PDF</td><td>A readable audit for a client or colleague</td></tr><tr><td>CSS</td><td>Color variables from the Colors screen</td></tr></tbody></table>
+<h2 id="privacy">Privacy</h2>
+<p>Scanning uses temporary access to the page you select. The extension stores no audit history. The optional link check makes HEAD requests to the same origin, omits credentials and does not follow redirects. Check only pages you are allowed to test.</p>
+<p>This site reads imported JSON in memory. It runs without analytics, third-party scripts or a report upload endpoint. Opening the hosted site and downloading the ZIP make normal requests to the host. A site download sets the extension’s homepage to that HTTPS site. The standalone ZIP opens a bundled copy of the webpage.</p>
+<p>Closing this tab clears the viewer. Keep exported files private and review their metadata, paths and fragments before sharing. <a href="https://github.com/lknzmzd/LKNZMZD-DEVINSPECT/blob/main/PRIVACY.md">Full privacy notes</a></p>
+<h2 id="cloudflare">Deploy on Cloudflare</h2>
+<p>For maintainers of the public website. Use one production deployment method. The extension and reports need no server.</p>
+<h3>Connect the GitHub repository</h3>
+<ol><li>In <a href="https://dash.cloudflare.com/">Cloudflare</a>, open Workers &amp; Pages, choose Create application and select GitHub. Grant access to <a href="https://github.com/lknzmzd/LKNZMZD-DEVINSPECT">lknzmzd/LKNZMZD-DEVINSPECT</a>.</li><li>Choose the repository and enter the settings below. The Worker name must match the configuration in the repository.</li><li>Select Save and Deploy. Open the production URL from Cloudflare and check the download, demo, docs and report viewer.</li></ol>
+<table><tbody><tr><th>Worker name</th><td><code>lknzmzd-devinspect</code></td></tr><tr><th>Branch</th><td><code>main</code></td></tr><tr><th>Root</th><td>Repository root</td></tr><tr><th>Node version</th><td><code>24</code></td></tr><tr><th>Build</th><td><code>npm run build</code></td></tr><tr><th>Deploy</th><td><code>npx wrangler deploy</code></td></tr><tr><th>Assets</th><td><code>site</code> via <code>wrangler.jsonc</code></td></tr></tbody></table>
+<p>Already using Cloudflare Pages? Import the same repository with framework preset None, the same build command and output directory <code>site</code>. For an independent direct-upload Pages project, upload the Cloudflare ZIP alone. A direct-upload project cannot be converted to Git integration.</p>
+<p><a href="https://github.com/lknzmzd/LKNZMZD-DEVINSPECT/blob/main/CLOUDFLARE.md">Full deployment and rollback guide</a> · <a href="https://developers.cloudflare.com/workers/ci-cd/builds/">Cloudflare Workers Builds</a> · <a href="https://developers.cloudflare.com/pages/get-started/git-integration/">Pages Git integration</a></p>
+<h2 id="help">Troubleshooting</h2>
+<p><strong>Chrome blocks a scan.</strong> Try a standard HTTP or HTTPS page. Internal settings, the Chrome Web Store and some browser viewers block extension scripts.</p>
+<p><strong>Webpage opens a local tab.</strong> The standalone installer includes this fallback. Download from the production HTTPS site, extract it over your existing installation and reload the extension to connect that address.</p>
+<p><strong>A finding looks outdated.</strong> Rescan after changes. A page can move elements after a selector is captured, and a server may treat HEAD and GET requests differently.</p>
+<p><a href="https://github.com/lknzmzd/LKNZMZD-DEVINSPECT/issues">Report an issue</a> without including private URLs or report data.</p>
+</article></main><div id="toast" role="status" hidden></div></body></html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevInspect — Website audits in Chrome · LKNZMZD</title>
+<meta name="description" content="See the technology, colors and typography behind a web page. Check layout, accessibility, metadata and links in a local Chrome audit with DevInspect.">
+<meta name="theme-color" content="#f7faf6">
+<meta property="og:title" content="DevInspect by LKNZMZD">
+<meta property="og:description" content="Inspect a page in Chrome and take the findings straight to your next fix.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="./mark.png">
+<link rel="stylesheet" href="./web.css">
+<script defer src="./web.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+ <a href="./index.html" class="brand"><img src="./mark.png" width="38" height="38" alt=""><span>DevInspect<small>LKNZMZD</small></span></a>
+ <nav id="navigation" aria-label="Primary">
+  <a href="#inspector">Features</a><a href="#install">How it works</a><a href="./guide.html">Docs</a>
+  <a class="git" href="https://github.com/lknzmzd/LKNZMZD-DEVINSPECT" target="_blank" rel="noopener noreferrer"><i data-icon="github"></i>GitHub <i data-icon="external"></i></a>
+ </nav>
+ <a class="btn small solid" href="#install">Get DevInspect <i data-icon="arrow"></i></a>
+ <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><i data-icon="menu"></i></button>
+</div></header>
+<main id="main">
+ <div class="heroBg">
+ <section class="wrap hero" aria-labelledby="headline">
+   <div class="pitch">
+    <div class="eyebrow"><span class="dot"></span> Chrome extension <em>/</em> v1.1.0</div>
+    <h1 id="headline">See how a site<br>is <span>built.</span></h1>
+    <p>Uncover the tech stack, colors and fonts behind a page. Find accessibility issues, layout problems and broken links in one report.</p>
+    <div class="buttons"><a class="btn solid" href="./DevInspect-Chrome.zip" data-download download="LKNZMZD-DevInspect-1.1.0-Chrome.zip"><i data-icon="download"></i>Download for Chrome</a><a href="./demo/index.html" class="btn light"><i data-icon="play"></i>Try live demo</a></div>
+    <div class="caption"><i data-icon="lock"></i> Runs locally <span>·</span> No sign-in <span>·</span> Free to use</div>
+   </div>
+   <div class="visual">
+    <div class="cross c1"></div><div class="cross c2"></div>
+    <div class="browser">
+     <div class="chrome"><span class="dots"><b></b><b></b><b></b></span><span class="url"><i data-icon="lock"></i>forma.example</span><i data-icon="panel"></i></div>
+     <div class="body">
+      <div class="heading"><b>Audit overview</b><span><i data-icon="check"></i>Scan complete</span></div>
+      <div class="sampleScore">
+       <div class="ring"><strong>79</strong><small>Audit score</small></div>
+       <div class="progress">
+        <div><span>Accessibility</span><b>5 / 7</b><div><i></i></div></div>
+        <div><span>Responsive</span><b>4 / 4</b><div><i></i></div></div>
+        <div><span>Metadata</span><b>5 / 6</b><div><i></i></div></div>
+        <div><span>Links</span><b>1 / 2</b><div><i></i></div></div>
+       </div>
+      </div>
+      <div class="findingTitle">Top findings <small>04</small></div>
+      <a class="finding" href="#inspector" data-preview="Accessibility"><i data-icon="alert"></i>Images missing alt text <span>High</span><i data-icon="right"></i></a>
+      <a class="finding warning" href="#inspector" data-preview="Links"><i data-icon="link"></i>Broken page anchors <span>Medium</span><i data-icon="right"></i></a>
+     </div>
+    </div>
+    <a class="floater" href="#inspector" data-preview="Colors" aria-label="Preview extracted colors"><div><i data-icon="palette"></i>Colors <span>12</span></div><div class="swatch"><i></i><i></i><i></i><i></i><i></i></div></a>
+    <span class="pointer" aria-hidden="true"><svg viewBox="0 0 42 46" width="41"><path d="M3 3 38 21 24 24 34 39 27 43 17 28 8 38Z" stroke="#fff" stroke-width="2.7" fill="#115f45" stroke-linejoin="round"/></svg></span>
+   </div>
+ </section>
+ </div>
+ <section class="wrap inspect" id="inspector">
+  <div class="intro"><div><div class="eyebrow">01 &nbsp; / &nbsp; Report viewer</div><h2>Explore the findings.</h2><p>Browse a sample or open an exported DevInspect JSON report on this device.</p></div>
+  <div class="import"><button class="btn light" id="open"><i data-icon="file"></i>Open report</button><input id="upload" type="file" accept=".json,application/json" hidden><button class="reset" id="reset" hidden>Restore sample</button></div></div>
+  <div id="message" role="status"></div>
+  <div class="viewer">
+   <div class="choices" aria-label="Report section" role="group"></div>
+   <div class="detail">
+    <div class="source"><span id="host">forma.example</span><span id="mode">Sample report</span></div>
+    <div id="content" aria-live="polite"></div>
+   </div>
+  </div>
+  <div class="after"><span><i data-icon="shield"></i> Your file stays in this tab.</span><a href="./guide.html#reports">Report formats <i data-icon="arrow"></i></a></div>
+ </section>
+ <section class="start" id="install"><div class="wrap">
+  <div class="eyebrow">02 &nbsp; / &nbsp; Quick start</div><h2>Run your first audit.</h2>
+  <div class="steps">
+   <div><span>01</span><h3>Download and extract</h3><p>Save the Chrome ZIP, then unzip it into a folder you can keep.</p><a class="text" href="./DevInspect-Chrome.zip" data-download download="LKNZMZD-DevInspect-1.1.0-Chrome.zip">Download ZIP <i data-icon="download"></i></a></div>
+   <div><span>02</span><h3>Load in Chrome</h3><p>Open the extensions manager. Enable Developer mode, select Load unpacked and choose the extracted folder.</p><button id="copy" class="text">chrome://extensions <i data-icon="copy"></i></button></div>
+   <div><span>03</span><h3>Inspect a page</h3><p>Pin DevInspect and click it on the page you want to inspect. Export the results as JSON, CSV or a printable report.</p><a class="text" href="./guide.html">Read the guide <i data-icon="arrow"></i></a></div>
+  </div>
+ </div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="./index.html"><img src="./mark.png" width="30" height="30" alt="">DevInspect</a><a href="./guide.html#privacy">Privacy</a><a href="./guide.html#cloudflare">Cloudflare guide</a><a href="https://github.com/lknzmzd/LKNZMZD-DEVINSPECT/issues" target="_blank" rel="noopener noreferrer">Support</a><a href="https://lknzmzd.xyz/" target="_blank" rel="noopener noreferrer">LKNZMZD <i data-icon="external"></i></a></div></footer>
+<div id="toast" role="status" hidden></div>
+</body></html>

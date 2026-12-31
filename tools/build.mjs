@@ -100,7 +100,7 @@ put('dist/NOTICE.txt', license)
 rmSync('site', { recursive: true, force: true })
 cpSync(hub, 'site', { recursive: true })
 put('site/NOTICE.txt', license)
-for (const name of ['404.html', '_headers']) cpSync('web/' + name, 'site/' + name)
+for (const name of ['404.html', '_headers', 'robots.txt', 'sitemap.xml']) cpSync('web/' + name, 'site/' + name)
 const { zipSync } = await import('fflate')
 const { readdirSync } = await import('node:fs')
 const files = {}
